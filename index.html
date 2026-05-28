@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catholic Heaven — A Novel by Jim Richard</title>
+  <meta name="description" content="Catholic Heaven: The Afterlife You Didn't See Coming. A satirical novel about bureaucracy, belief, and the afterlife's worst HR department.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Lato:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+  <style>
+    /* ── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: 'Lato', sans-serif;
+      color: #2C2C2C;
+      background-color: #FAF6EE;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* ── Fade-in Animation ────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Gold Particle Keyframes ──────────────────────── */
+    @keyframes float-particle {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(1);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      50% {
+        transform: translateY(-120px) translateX(30px) scale(1.2);
+      }
+    }
+
+    @keyframes float-particle-2 {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.8;
+      }
+      85% {
+        opacity: 0.8;
+      }
+      50% {
+        transform: translateY(-180px) translateX(-20px) scale(1);
+      }
+    }
+
+    @keyframes float-particle-3 {
+      0%, 100% {
+        transform: translateY(0) translateX(0) scale(0.6);
+        opacity: 0;
+      }
+      20% {
+        opacity: 0.6;
+      }
+      80% {
+        opacity: 0.6;
+      }
+      50% {
+        transform: translateY(-100px) translateX(40px) scale(0.9);
+      }
+    }
+
+    @keyframes glow-pulse {
+      0%, 100% {
+        filter: drop-shadow(0 0 20px rgba(184, 150, 12, 0.3)) drop-shadow(0 0 60px rgba(184, 150, 12, 0.1));
+      }
+      50% {
+        filter: drop-shadow(0 0 30px rgba(184, 150, 12, 0.5)) drop-shadow(0 0 80px rgba(184, 150, 12, 0.2));
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    @keyframes twinkle-delay {
+      0%, 100% { opacity: 0.1; transform: scale(0.6); }
+      50% { opacity: 0.8; transform: scale(1); }
+    }
+
+    /* ── Section Divider ─────────────────────────────── */
+    .section-divider {
+      text-align: center;
+      padding: 0;
+      line-height: 1;
+      margin: -1px 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-divider .divider-ornament {
+      display: inline-block;
+      font-size: 1.1rem;
+      color: #B8960C;
+      letter-spacing: 0.6em;
+      opacity: 0.6;
+      padding: 1rem 0;
+    }
+
+    /* ── Navigation ───────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(250, 246, 238, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(184, 150, 12, 0.15);
+      transition: all 0.4s ease;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+      background: rgba(250, 246, 238, 0.97);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+    }
+
+    .nav-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #B8960C;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #2C2C2C;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.25s ease;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #B8960C;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: #B8960C;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .nav-toggle span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: #2C2C2C;
+      transition: all 0.3s ease;
+    }
+
+    /* ── Section Base ─────────────────────────────────── */
+    section {
+      padding: 6rem 2rem;
+    }
+
+    .section-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .section-heading {
+      font-size: 2.5rem;
+      color: #2C2C2C;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .section-heading::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 3px;
+      background: #B8960C;
+      margin: 1rem auto 2.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── Hero ─────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding-top: 64px;
+      background: radial-gradient(ellipse at center, #FFFDF8 0%, #FAF6EE 25%, #F0E5C8 50%, #E0CC8A 75%, #C9A84C 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Ambient radial glow behind the logo */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 30%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(ellipse at center, rgba(184, 150, 12, 0.08) 0%, rgba(184, 150, 12, 0.03) 40%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Gold particles */
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, rgba(184, 150, 12, 0.9) 0%, rgba(184, 150, 12, 0) 70%);
+      border-radius: 50%;
+    }
+
+    .hero-particle:nth-child(1) {
+      left: 15%;
+      top: 70%;
+      animation: float-particle 6s ease-in-out infinite;
+      animation-delay: 0s;
+    }
+
+    .hero-particle:nth-child(2) {
+      left: 75%;
+      top: 80%;
+      animation: float-particle-2 8s ease-in-out infinite;
+      animation-delay: 1s;
+    }
+
+    .hero-particle:nth-child(3) {
+      left: 40%;
+      top: 85%;
+      animation: float-particle-3 7s ease-in-out infinite;
+      animation-delay: 2s;
+    }
+
+    .hero-particle:nth-child(4) {
+      left: 60%;
+      top: 75%;
+      animation: float-particle 9s ease-in-out infinite;
+      animation-delay: 3s;
+    }
+
+    .hero-particle:nth-child(5) {
+      left: 25%;
+      top: 60%;
+      animation: float-particle-2 7s ease-in-out infinite;
+      animation-delay: 0.5s;
+    }
+
+    .hero-particle:nth-child(6) {
+      left: 85%;
+      top: 65%;
+      animation: float-particle-3 10s ease-in-out infinite;
+      animation-delay: 4s;
+    }
+
+    .hero-particle:nth-child(7) {
+      left: 50%;
+      top: 90%;
+      animation: float-particle 8s ease-in-out infinite;
+      animation-delay: 2.5s;
+    }
+
+    .hero-particle:nth-child(8) {
+      left: 10%;
+      top: 55%;
+      animation: float-particle-2 6.5s ease-in-out infinite;
+      animation-delay: 1.5s;
+      width: 3px;
+      height: 3px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      padding: 2rem;
+    }
+
+    .hero-logo {
+      max-width: 650px;
+      width: 100%;
+      margin: 0 auto 1rem;
+      display: block;
+      animation: glow-pulse 4s ease-in-out infinite;
+    }
+
+    .hero-subtitle {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-style: italic;
+      color: #B8960C;
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+      text-shadow: 0 0 30px rgba(184, 150, 12, 0.2);
+    }
+
+    .hero-description {
+      font-size: 1.35rem;
+      color: #555;
+      max-width: 620px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.8;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ── Buttons ──────────────────────────────────────── */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.2rem;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: #B8960C;
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: #d4ab0e;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(184, 150, 12, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #B8960C;
+      border: 2px solid #B8960C;
+    }
+
+    .btn-outline:hover {
+      background: #B8960C;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(184, 150, 12, 0.3);
+    }
+
+    /* Hero-specific button overrides */
+    .hero .btn-outline {
+      color: #8B7209;
+      border-color: #B8960C;
+    }
+
+    .hero .btn-outline:hover {
+      color: #FFFFFF;
+      background: #B8960C;
+      border-color: #B8960C;
+    }
+
+    /* ── The Book Section ─────────────────────────────── */
+    .book-section {
+      background: #FFFFFF;
+      position: relative;
+    }
+
+    .book-layout {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+      max-width: 880px;
+      margin: 0 auto 3.5rem;
+    }
+
+    .book-cover-wrapper {
+      perspective: 800px;
+    }
+
+    .book-cover {
+      width: 100%;
+      border-radius: 4px;
+      transform: rotateY(-6deg) rotateX(2deg);
+      box-shadow:
+        8px 8px 20px rgba(0, 0, 0, 0.15),
+        16px 16px 40px rgba(0, 0, 0, 0.1),
+        -2px 0 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+    }
+
+    .book-cover:hover {
+      transform: rotateY(-2deg) rotateX(1deg) translateY(-4px);
+      box-shadow:
+        12px 12px 30px rgba(0, 0, 0, 0.2),
+        20px 20px 50px rgba(0, 0, 0, 0.12),
+        -2px 0 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .book-text {
+      font-size: 1.08rem;
+      line-height: 1.85;
+      color: #444;
+    }
+
+    .book-text p {
+      margin-bottom: 1.25rem;
+    }
+
+    .pull-quotes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .pull-quote {
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      border-left: 4px solid #B8960C;
+      background: #FAF6EE;
+      border-radius: 0 6px 6px 0;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .pull-quote:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
+    }
+
+    .pull-quote p {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: #2C2C2C;
+      line-height: 1.6;
+    }
+
+    .pull-quote .quote-attr {
+      font-family: 'Lato', sans-serif;
+      font-style: normal;
+      font-size: 0.82rem;
+      color: #8B7209;
+      margin-top: 0.75rem;
+      letter-spacing: 0.03em;
+    }
+
+    /* ── Character Portraits ────────────────────────────── */
+    .character-spotlight {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      max-width: 800px;
+      margin: 3rem auto 0;
+      padding: 2rem;
+      background: rgba(184, 150, 12, 0.04);
+      border-radius: 12px;
+      border: 1px solid rgba(184, 150, 12, 0.1);
+    }
+
+    .character-portrait {
+      width: 200px;
+      min-width: 200px;
+      border-radius: 8px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+      transition: transform 0.3s ease;
+    }
+
+    .character-portrait:hover {
+      transform: scale(1.03);
+    }
+
+    .character-info h3 {
+      font-size: 1.4rem;
+      color: #2C2C2C;
+      margin-bottom: 0.5rem;
+    }
+
+    .character-info .character-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #B8960C;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .character-info p {
+      font-size: 1rem;
+      color: #555;
+      line-height: 1.7;
+      font-style: italic;
+    }
+
+    .character-spotlight.reverse {
+      flex-direction: row-reverse;
+    }
+
+    @media (max-width: 768px) {
+      .character-spotlight {
+        flex-direction: column !important;
+        text-align: center;
+      }
+
+      .character-portrait {
+        width: 160px;
+        min-width: 160px;
+      }
+    }
+
+    /* ── Buy Section ──────────────────────────────────── */
+    .buy-section {
+      background:
+        repeating-linear-gradient(
+          135deg,
+          transparent,
+          transparent 40px,
+          rgba(184, 150, 12, 0.02) 40px,
+          rgba(184, 150, 12, 0.02) 41px
+        ),
+        radial-gradient(ellipse at 50% 0%, rgba(184, 150, 12, 0.06) 0%, transparent 60%),
+        #FAF6EE;
+      position: relative;
+    }
+
+    .buy-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      max-width: 740px;
+      margin: 0 auto;
+    }
+
+    .buy-card {
+      background: #FFFFFF;
+      border-radius: 10px;
+      padding: 2.5rem 2rem 2rem;
+      text-align: center;
+      border: 1px solid rgba(184, 150, 12, 0.15);
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .buy-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(ellipse at 50% 0%, rgba(184, 150, 12, 0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .buy-card:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 12px 40px rgba(184, 150, 12, 0.12),
+        0 4px 12px rgba(0, 0, 0, 0.06);
+      border-color: rgba(184, 150, 12, 0.35);
+    }
+
+    .buy-card:hover::before {
+      opacity: 1;
+    }
+
+    .buy-card-thumb {
+      width: 80px;
+      height: auto;
+      border-radius: 3px;
+      margin-bottom: 1.25rem;
+      box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    .buy-card-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #B8960C;
+      margin-bottom: 0.75rem;
+      font-weight: 700;
+    }
+
+    .buy-card-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #2C2C2C;
+      margin-bottom: 0.75rem;
+    }
+
+    .buy-card-desc {
+      font-size: 0.95rem;
+      color: #666;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    /* ── Chapter Preview ─────────────────────────────── */
+    .chapter-section {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(200, 180, 140, 0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 100%, rgba(200, 180, 140, 0.08) 0%, transparent 50%),
+        linear-gradient(180deg,
+          #f5efe3 0%,
+          #f8f2e8 15%,
+          #faf6ee 50%,
+          #f8f2e8 85%,
+          #f5efe3 100%
+        );
+      position: relative;
+    }
+
+    .chapter-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 28px,
+          rgba(184, 150, 12, 0.03) 28px,
+          rgba(184, 150, 12, 0.03) 29px
+        );
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .chapter-section .section-heading {
+      position: relative;
+    }
+
+    .chapter-subheading {
+      text-align: center;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: #888;
+      margin-top: -1.5rem;
+      margin-bottom: 2.5rem;
+      font-family: 'Playfair Display', serif;
+      position: relative;
+    }
+
+    .chapter-text-container {
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .chapter-text {
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: #444;
+      position: relative;
+    }
+
+    .chapter-text p {
+      margin-bottom: 1.2rem;
+      text-indent: 0;
+    }
+
+    .chapter-text p:first-child {
+      font-size: 1.05rem;
+    }
+
+    /* Drop cap on the first paragraph */
+    .chapter-text p:first-child::first-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.2rem;
+      font-weight: 700;
+      float: left;
+      line-height: 0.8;
+      margin-right: 0.1em;
+      margin-top: 0.05em;
+      color: #B8960C;
+      text-shadow: 1px 1px 2px rgba(139, 114, 9, 0.2);
+    }
+
+    .chapter-text .dialogue {
+      text-indent: 0;
+    }
+
+    .chapter-text.collapsed {
+      max-height: 600px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .chapter-text.collapsed::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 160px;
+      background: linear-gradient(to bottom, rgba(248, 242, 232, 0) 0%, rgba(248, 242, 232, 1) 100%);
+      pointer-events: none;
+    }
+
+    .chapter-toggle {
+      display: block;
+      margin: 2rem auto 0;
+      background: none;
+      border: 2px solid #B8960C;
+      color: #B8960C;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.75rem 2rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .chapter-toggle:hover {
+      background: #B8960C;
+      color: #FFFFFF;
+    }
+
+    .chapter-cta {
+      text-align: center;
+      margin-top: 3rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid rgba(184, 150, 12, 0.15);
+      position: relative;
+    }
+
+    .chapter-cta h3 {
+      font-size: 1.6rem;
+      margin-bottom: 1.25rem;
+      color: #2C2C2C;
+    }
+
+    .chapter-cta .hero-buttons {
+      margin-top: 1rem;
+    }
+
+    /* ── About Section ────────────────────────────────── */
+    .about-section {
+      background: linear-gradient(180deg, #faf6ee 0%, #f5efe3 40%, #f0e8d8 100%);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 3rem;
+      align-items: start;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .about-text {
+      font-size: 1.05rem;
+      line-height: 1.85;
+      color: #444;
+    }
+
+    .about-text p {
+      margin-bottom: 1.25rem;
+    }
+
+    .author-photo-placeholder {
+      width: 280px;
+      height: 340px;
+      background: linear-gradient(135deg, rgba(184, 150, 12, 0.08) 0%, rgba(184, 150, 12, 0.15) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px dashed rgba(184, 150, 12, 0.3);
+    }
+
+    .author-photo-placeholder span {
+      font-size: 0.82rem;
+      color: #B8960C;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+
+    /* ── Newsletter Section ───────────────────────────── */
+    .newsletter-section {
+      background: linear-gradient(180deg, #1a1a2e 0%, #0d0d1a 100%);
+      color: #FFFFFF;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* CSS stars */
+    .newsletter-stars {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .newsletter-star {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+    }
+
+    .newsletter-star:nth-child(1) { left: 8%; top: 15%; animation: twinkle 3s ease-in-out infinite; }
+    .newsletter-star:nth-child(2) { left: 22%; top: 45%; animation: twinkle-delay 4s ease-in-out infinite; animation-delay: 0.5s; }
+    .newsletter-star:nth-child(3) { left: 35%; top: 20%; animation: twinkle 5s ease-in-out infinite; animation-delay: 1s; width: 3px; height: 3px; }
+    .newsletter-star:nth-child(4) { left: 55%; top: 70%; animation: twinkle-delay 3.5s ease-in-out infinite; animation-delay: 1.5s; }
+    .newsletter-star:nth-child(5) { left: 70%; top: 30%; animation: twinkle 4.5s ease-in-out infinite; animation-delay: 0.8s; }
+    .newsletter-star:nth-child(6) { left: 85%; top: 55%; animation: twinkle-delay 6s ease-in-out infinite; animation-delay: 2s; width: 3px; height: 3px; }
+    .newsletter-star:nth-child(7) { left: 92%; top: 15%; animation: twinkle 3.8s ease-in-out infinite; animation-delay: 0.3s; }
+    .newsletter-star:nth-child(8) { left: 12%; top: 75%; animation: twinkle-delay 5s ease-in-out infinite; animation-delay: 1.2s; }
+    .newsletter-star:nth-child(9) { left: 45%; top: 85%; animation: twinkle 4s ease-in-out infinite; animation-delay: 2.5s; }
+    .newsletter-star:nth-child(10) { left: 65%; top: 10%; animation: twinkle-delay 3.2s ease-in-out infinite; animation-delay: 0.7s; }
+    .newsletter-star:nth-child(11) { left: 78%; top: 80%; animation: twinkle 5.5s ease-in-out infinite; animation-delay: 1.8s; width: 1px; height: 1px; }
+    .newsletter-star:nth-child(12) { left: 30%; top: 60%; animation: twinkle-delay 4.2s ease-in-out infinite; animation-delay: 3s; width: 1px; height: 1px; }
+
+    .newsletter-section .section-heading {
+      color: #FFFFFF;
+      position: relative;
+    }
+
+    .newsletter-section .section-heading::after {
+      background: #B8960C;
+    }
+
+    .newsletter-text {
+      text-align: center;
+      max-width: 560px;
+      margin: 0 auto 2.5rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+      color: rgba(255, 255, 255, 0.72);
+      font-weight: 300;
+      position: relative;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0.75rem;
+      max-width: 480px;
+      margin: 0 auto;
+      justify-content: center;
+      position: relative;
+    }
+
+    .newsletter-form input[type="email"] {
+      flex: 1;
+      padding: 0.85rem 1.25rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .newsletter-form input[type="email"]::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .newsletter-form input[type="email"]:focus {
+      border-color: #B8960C;
+      box-shadow: 0 0 16px rgba(184, 150, 12, 0.15);
+    }
+
+    .newsletter-form .btn-primary {
+      flex-shrink: 0;
+    }
+
+    /* ── Footer ───────────────────────────────────────── */
+    .footer {
+      background: #0a0a12;
+      color: rgba(255, 255, 255, 0.5);
+      text-align: center;
+      padding: 3rem 2rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: #B8960C;
+      margin-bottom: 1rem;
+    }
+
+    .footer-copy {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+      line-height: 1.6;
+    }
+
+    .footer-mission {
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.55);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ── Responsive ───────────────────────────────────── */
+    @media (max-width: 768px) {
+      section {
+        padding: 4rem 1.5rem;
+      }
+
+      .section-heading {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(250, 246, 238, 0.98);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        flex-direction: column;
+        padding: 1.5rem 2rem 2rem;
+        gap: 1.25rem;
+        border-bottom: 1px solid rgba(184, 150, 12, 0.2);
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-toggle {
+        display: flex;
+      }
+
+      .hero-logo {
+        max-width: 300px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.25rem;
+      }
+
+      .hero-description {
+        font-size: 1rem;
+      }
+
+      .book-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .book-cover-wrapper {
+        max-width: 260px;
+        margin: 0 auto;
+      }
+
+      .book-cover {
+        transform: rotateY(-4deg) rotateX(1deg);
+      }
+
+      .pull-quotes-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .buy-cards {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+      }
+
+      .about-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .author-photo-placeholder {
+        margin: 0 auto;
+        width: 220px;
+        height: 270px;
+      }
+
+      .newsletter-form {
+        flex-direction: column;
+      }
+
+      .newsletter-form .btn-primary {
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        min-height: 90vh;
+      }
+
+      .hero-logo {
+        max-width: 240px;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .hero-buttons .btn {
+        width: 100%;
+        max-width: 260px;
+      }
+
+      .section-heading {
+        font-size: 1.75rem;
+      }
+
+      .buy-card-price {
+        font-size: 2.2rem;
+      }
+
+      .chapter-text p:first-child::first-letter {
+        font-size: 3.4rem;
+      }
+
+      .book-cover-wrapper {
+        max-width: 220px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Navigation ──────────────────────────────────── -->
+  <nav class="nav" id="nav">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-brand">Catholic Heaven</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#book">The Book</a></li>
+        <li><a href="#buy">Buy</a></li>
+        <li><a href="#chapter">Read Chapter One</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ── Hero ────────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-particles">
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+      <div class="hero-particle"></div>
+    </div>
+    <div class="hero-content">
+      <img src="catholic-heaven-logo-transparent.png" alt="Catholic Heaven" class="hero-logo fade-in">
+      <p class="hero-subtitle fade-in">The Afterlife You Didn't See Coming</p>
+      <p class="hero-description fade-in">A satirical novel about bureaucracy, belief, and the afterlife's worst HR department.</p>
+      <div class="hero-buttons fade-in">
+        <a href="#chapter" class="btn btn-primary">Read Chapter One</a>
+        <a href="#buy" class="btn btn-outline">Buy the Book</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divider ─────────────────────────────────────── -->
+  <div class="section-divider" style="background: #FFFFFF;">
+    <span class="divider-ornament">&#10022; &#10022; &#10022;</span>
+  </div>
+
+  <!-- ── The Book ────────────────────────────────────── -->
+  <section class="book-section" id="book">
+    <div class="section-inner">
+      <h2 class="section-heading fade-in">The Book</h2>
+      <div class="book-layout fade-in">
+        <div class="book-cover-wrapper">
+          <img src="front-cover.png" alt="Catholic Heaven Book Cover" class="book-cover">
+        </div>
+        <div class="book-text">
+          <p>James O'Reilly wasn't expecting to die. He definitely wasn't expecting heaven to have paperwork.</p>
+          <p>When James arrives at Catholic Heaven, he discovers an afterlife drowning in bureaucracy. There are confession booth waiting lists. Mandatory theological disputes every Tuesday and Thursday. A Great Processing Engine held together with holy duct tape. And a strict rule against using ballpoint pens on celestial documents.</p>
+          <p>After accidentally fixing heaven's broken systems, James is put in charge of modernizing the most resistant institution in eternity. Saints revolt. Cherubs go rogue. The Vatican gets involved. And somewhere in the middle of it all, a mysterious figure named Jesse shows up with sandals, cryptic wisdom, and zero patience for red tape.</p>
+          <p>Catholic Heaven is a love letter to everyone who survived Catholic school, said the wrong thing during Mass, and still wonders whether Sister Patty is watching.</p>
+        </div>
+      </div>
+      <div class="pull-quotes-grid fade-in">
+        <div class="pull-quote">
+          <p>"Now Entering Catholic Heaven &mdash; Est. AD 33 &mdash; Kneelers Provided, Guilt Mandatory"</p>
+        </div>
+        <div class="pull-quote">
+          <p>"Catholic Heaven is just like the DMV but with more Latin and eternal consequences."</p>
+        </div>
+        <div class="pull-quote">
+          <p>"Have You Tried Praying About It?"</p>
+          <div class="quote-attr">&mdash; Celestial IT Support</div>
+        </div>
+        <div class="pull-quote">
+          <p>"I cannot believe I let an angel talk me into committing... whatever this is."</p>
+        </div>
+      </div>
+
+      <!-- Mike Character Spotlight -->
+      <div class="character-spotlight fade-in">
+        <img src="mike.png" alt="Mike - Archangel Michael" class="character-portrait">
+        <div class="character-info">
+          <h3>Mike</h3>
+          <div class="character-title">Archangel. Intake Clerk. Reluctant Tour Guide.</div>
+          <p>"Yeah, yeah, that's me. Listen, before you get all impressed, I mostly handle intake these days. Turns out slaying demons was a part-time gig, and HR put me here."</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divider ─────────────────────────────────────── -->
+  <div class="section-divider" style="background: #FAF6EE;">
+    <span class="divider-ornament">&#10022; &#10022; &#10022;</span>
+  </div>
+
+  <!-- ── Buy ─────────────────────────────────────────── -->
+  <section class="buy-section" id="buy">
+    <div class="section-inner">
+      <h2 class="section-heading fade-in">Get the Book</h2>
+      <div class="buy-cards fade-in">
+        <div class="buy-card">
+          <img src="front-cover.png" alt="Catholic Heaven" class="buy-card-thumb">
+          <div class="buy-card-label">Digital Download</div>
+          <div class="buy-card-price">$9.99</div>
+          <p class="buy-card-desc">Download instantly. Read anywhere.</p>
+          <a href="#" class="btn btn-primary">Buy Digital</a>
+        </div>
+        <div class="buy-card">
+          <img src="front-cover.png" alt="Catholic Heaven" class="buy-card-thumb">
+          <div class="buy-card-label">Paperback</div>
+          <div class="buy-card-price">$16.99</div>
+          <p class="buy-card-desc">The real deal. 120 pages of divine comedy.</p>
+          <a href="#" class="btn btn-primary">Order Paperback</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divider ─────────────────────────────────────── -->
+  <div class="section-divider" style="background: #f5efe3;">
+    <span class="divider-ornament">&#10022; &#10022; &#10022;</span>
+  </div>
+
+  <!-- ── Chapter 1 Preview ───────────────────────────── -->
+  <section class="chapter-section" id="chapter">
+    <div class="section-inner">
+      <h2 class="section-heading fade-in">Read Chapter One Free</h2>
+      <p class="chapter-subheading fade-in">Meet James. Meet Mike. Meet the afterlife's front desk.</p>
+      <div class="chapter-text-container fade-in">
+        <div class="chapter-text collapsed" id="chapterText">
+          <p>James wasn't expecting to die.</p>
+
+          <p>At least not today. But here he was, standing in front of the biggest, most ornate set of gates he had ever seen. Tall, gleaming, and impossibly bright &mdash; like the entrance to the Vatican, if the Vatican had a VIP section.</p>
+
+          <p>His head spun. He barely remembered what had happened before this. He had been... where? At work? In his car? His last memory was frustratingly fuzzy, like a dream slipping away before he could grab hold of it.</p>
+
+          <p>James squinted at the massive golden doors. Was that... a Methodist polishing the gate? Yep, that was definitely a Methodist.</p>
+
+          <p>Before he could process what was happening, a voice beside him said, "Yeah, yeah, I know. It's a lot to take in. Let's skip the dramatic pause &mdash; you're dead. Welcome to Catholic Heaven!"</p>
+
+          <p>James turned to see a man leaning against a podium, arms crossed, looking entirely too casual for someone standing at what appeared to be the afterlife's front desk. He wore a slightly wrinkled robe, sandals, and the unmistakable expression of someone who had explained this process a thousand times before.</p>
+
+          <p>"Wait, I'm where?" James asked, still processing.</p>
+
+          <p>"Catholic Heaven," the man repeated, gesturing at a gold-plated sign that read, <em>Now Entering Catholic Heaven &mdash; Est. AD 33 &mdash; Kneelers Provided, Guilt Mandatory.</em></p>
+
+          <p>"You made it, Jimmy. Congrats."</p>
+
+          <p>"It's James."</p>
+
+          <p>"Sure, let's go with that," the man replied, flipping through a massive binder. "All right, standard orientation &mdash; blah, blah. Don't ask why the Baptists are on janitorial duty, don't question why the Episcopalians have the best food but still get kicked out at closing, and under no circumstances should you mention Vatican II to the old-timers. Trust me. We're still processing the last incident."</p>
+
+          <p>James blinked. "Who are you?"</p>
+
+          <p>The man extended a hand. "Michael. Call me Mike."</p>
+
+          <p>James shook it hesitantly. "Wait a minute. Are you <em>the</em> Michael? As in the Archangel Michael? Right hand of God? Slayer of demons?"</p>
+
+          <p>Mike smirked. "Yeah, yeah, that's me. Listen, before you get all impressed, I mostly handle intake these days. Turns out slaying demons was a part-time gig, and HR put me here."</p>
+
+          <p>James was still skeptical. He'd spent his whole life trying to earn his way into heaven, but something about this felt... wrong. For one thing, there seemed to be an unspoken seating arrangement happening, with certain groups eyeing newcomers who dared to sit in their spot. James could have sworn he saw a Lutheran giving a Methodist a subtle but stern look over a pew.</p>
+
+          <p>And the Methodists looked way too happy about their polishing duties.</p>
+
+          <p>"So, what now?" James asked.</p>
+
+          <p>"Now," Mike said, tossing him a thick, entirely Latin welcome packet, "you get to see how things work up here. And let me tell you, Jimmy &mdash; you are gonna love the bureaucracy."</p>
+
+          <p>James groaned. If heaven had paperwork, he was already in trouble.</p>
+
+          <p>"First stop, registration desk," Mike continued, gesturing toward a long line of souls clutching clipboards. "Don't worry, Jimmy. We should be through orientation by next eternity," he said jokingly.</p>
+
+          <p>As James reluctantly followed, he glanced around, taking in his surroundings. Over in the distance, a group of nuns was running what appeared to be a Heavenly Compliance Office, handing out rosaries like they were government forms. A few yards away, a choir of angels was rehearsing hymns &mdash; somehow, the altos couldn't hit the right note.</p>
+
+          <p>Farther down the golden-paved pathway, James spotted a long row of confession booths, each with a <em>Now Serving</em> number above the door. A digital screen flickered between numbers at an agonizingly slow pace.</p>
+
+          <p>"Great," James muttered. "Heaven still has a waiting line for confession."</p>
+
+          <p>A large banner hung over a row of confession booths, impossible to miss: <em>Mandatory Theological Disputes: Tuesdays and Thursdays.</em></p>
+
+          <p>Nearby, a group of monks were arguing loudly over doctrine while gesturing wildly at a parchment filled with Latin text.</p>
+
+          <p>Mike nodded toward them. "That's an ongoing debate."</p>
+
+          <p>"They're still debating?"</p>
+
+          <p>"They've been at it since 1123. Honestly, at this point, I think they just like arguing."</p>
+
+          <p>James ran a hand down his face. "All right, you know what? I need some clarity. What exactly am I supposed to do here?"</p>
+
+          <p>Mike smirked. "Step one: survive orientation."</p>
+
+          <p>James massaged his temples. "And after that?"</p>
+
+          <p>Mike handed him a clipboard. "Step two: good luck."</p>
+
+          <p>Before James could protest, a sudden, loud throat-clearing sound echoed through the air.</p>
+
+          <p>Every hair on his neck stood up. James's blood ran cold.</p>
+
+          <p>That sound.</p>
+
+          <p>He knew that sound. The sound of ultimate authority. The sound of judgment. Somewhere in the distance, he swore he heard Sister Patty clearing her throat.</p>
+
+          <p>His entire Catholic upbringing came crashing back in an instant.</p>
+
+          <p>James turned slowly, heart pounding, already knowing what was behind him.</p>
+
+          <p>And sure enough &mdash;</p>
+
+          <p>Sister Patty was watching him out of the corner of her eye.</p>
+
+          <p>James swallowed.</p>
+
+          <p>He had a feeling heaven wasn't going to be quite what he expected.</p>
+        </div>
+        <button class="chapter-toggle" id="chapterToggle">Read More</button>
+      </div>
+      <!-- Sister Patty Character Spotlight -->
+      <div class="character-spotlight reverse fade-in">
+        <img src="sister-patty.png" alt="Sister Patty" class="character-portrait">
+        <div class="character-info">
+          <h3>Sister Patty</h3>
+          <div class="character-title">She's watching. She's always watching.</div>
+          <p>"Somewhere in the distance, he swore he heard Sister Patty clearing her throat. His entire Catholic upbringing came crashing back in an instant."</p>
+        </div>
+      </div>
+
+      <div class="chapter-cta fade-in">
+        <h3>Hooked?</h3>
+        <div class="hero-buttons">
+          <a href="#" class="btn btn-primary">Buy Digital &mdash; $9.99</a>
+          <a href="#" class="btn btn-outline">Order Paperback &mdash; $16.99</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divider ─────────────────────────────────────── -->
+  <div class="section-divider" style="background: linear-gradient(to right, #f5efe3, #f0e8d8);">
+    <span class="divider-ornament">&#10022; &#10022; &#10022;</span>
+  </div>
+
+  <!-- ── About the Author ────────────────────────────── -->
+  <section class="about-section" id="about">
+    <div class="section-inner">
+      <h2 class="section-heading fade-in">About the Author</h2>
+      <div class="about-content fade-in">
+        <div class="about-text">
+          <p>Jim Richard grew up Catholic in a town where Lent meant no meat and Sister Patty's ruler meant business.</p>
+          <p>Schooled by nuns and fueled by guilt, he spent decades in business &mdash; building companies, advising boards, and running organizations with hundreds of millions in revenue. But the stories that stuck with him weren't the boardroom ones. They were the ones from the pews, the classrooms, and the confession lines.</p>
+          <p>Catholic Heaven started as a joke between friends and became a book that asks the question nobody dared to ask: What if the afterlife ran like a government agency?</p>
+          <p>It's satire. It's heartfelt. It's disturbingly familiar to anyone who ever forgot a holy day of obligation and hoped nobody noticed.</p>
+        </div>
+        <div class="author-photo-placeholder">
+          <span>Author Photo</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Divider ─────────────────────────────────────── -->
+  <div class="section-divider" style="background: #1a1a2e;">
+    <span class="divider-ornament" style="color: rgba(184, 150, 12, 0.5);">&#10022; &#10022; &#10022;</span>
+  </div>
+
+  <!-- ── Newsletter ──────────────────────────────────── -->
+  <section class="newsletter-section" id="newsletter">
+    <div class="newsletter-stars">
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+      <div class="newsletter-star"></div>
+    </div>
+    <div class="section-inner">
+      <h2 class="section-heading fade-in">Confessions from the Cloud</h2>
+      <p class="newsletter-text fade-in">Monthly dispatches from the afterlife. New stories, behind-the-scenes bloopers, and updates on what's next for Catholic Heaven. No spam. No guilt. Well, maybe a little guilt.</p>
+      <form class="newsletter-form fade-in" onsubmit="event.preventDefault();">
+        <input type="email" placeholder="Your email address" aria-label="Email address">
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ── Footer ──────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="footer-brand">Catholic Heaven by Jim Richard</div>
+    <div class="footer-copy">Copyright 2026. All rights reserved.</div>
+    <p class="footer-mission">All profits support retired Catholic sisters &mdash; the women who shaped us with zero budget and 100% backbone.</p>
+  </footer>
+
+  <!-- ── Scripts ─────────────────────────────────────── -->
+  <script>
+    // ── Mobile nav toggle ──
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', function () {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close mobile nav on link click
+    navLinks.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ── Nav shadow on scroll ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', function () {
+      if (window.scrollY > 20) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // ── Chapter expand/collapse ──
+    const chapterText = document.getElementById('chapterText');
+    const chapterToggle = document.getElementById('chapterToggle');
+
+    chapterToggle.addEventListener('click', function () {
+      if (chapterText.classList.contains('collapsed')) {
+        chapterText.classList.remove('collapsed');
+        chapterToggle.textContent = 'Show Less';
+      } else {
+        chapterText.classList.add('collapsed');
+        chapterToggle.textContent = 'Read More';
+        // Scroll back to chapter heading
+        document.getElementById('chapter').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // ── Fade-in on scroll (Intersection Observer) ──
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
+
+    fadeEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
